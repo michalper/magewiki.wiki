@@ -1,5 +1,7 @@
 # Modules
 
+![Modules list](images/modules.jpg)
+
 The module list is the home screen — every module MageWiki-AI has ever
 scanned, across every store you've pointed it at, in one table.
 

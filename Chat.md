@@ -1,5 +1,7 @@
 # Chat
 
+![A chat answer with a generated table and citations](images/chat.jpg)
+
 Ask about your scanned fleet in plain English — "Do we have a Klaviyo
 integration?", "Who listens to the `sales_order_place_after` event?", "How
 many payment modules do we have?" — and get an answer grounded in what's

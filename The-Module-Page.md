@@ -1,5 +1,7 @@
 # The Module Page
 
+![A module page's header and Overview](images/module-page.jpg)
+
 Click any module's name to open its full page — a header card of hard facts,
 followed by an AI-written README and the real findings from every quality
 check.

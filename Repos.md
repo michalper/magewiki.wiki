@@ -1,5 +1,7 @@
 # Repos
 
+![Two repo cards](images/repos.png)
+
 Once you've scanned more than one store, this page aggregates health
 per-repo instead of per-module — useful for an agency or an in-house team
 running several storefronts off similar codebases.

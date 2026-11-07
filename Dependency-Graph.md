@@ -1,5 +1,7 @@
 # Dependency Graph
 
+![Ordo_Automation's dependency graph](images/dependency-graph.jpg)
+
 Open from the link at the top of any [module page](The-Module-Page) — a
 focused view of that one module's real relationships, not a tangle of the
 whole fleet at once.

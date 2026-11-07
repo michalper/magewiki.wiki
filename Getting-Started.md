@@ -1,5 +1,7 @@
 # Getting Started
 
+![Scan box](images/scan-box.png)
+
 ## Scan roots
 
 MageWiki-AI never gets access to an arbitrary path on your server — a

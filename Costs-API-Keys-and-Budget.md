@@ -1,5 +1,7 @@
 # Costs, API Keys & Budget
 
+![The Settings page's BYOK overrides](images/settings.jpg)
+
 ## What's free
 
 The scanner is 100% free and local: module discovery, every XML/composer/PHP
@@ -35,6 +37,16 @@ Against a real 760-module store: roughly **$0.002** per changed file and
 the optional stronger `SYNTHESIS_MODEL` for better reliability at real
 fleet scale — see `CLAUDE.md`). Chat costs one LLM call per message, same
 budget pool as the above.
+
+## Changing keys without restarting
+
+The **Settings** page lets you override the model and API key for chat/
+analysis and for embeddings independently, live, without touching `.env` or
+restarting any container. Leaving a field blank keeps the current value;
+"Reset to .env default" clears an override and falls back to what's
+configured in `.env`. Changing the embedding model here is validated with
+one real, tiny live call before it's saved, so a model with a different
+output dimension than what's already stored can't silently corrupt search.
 
 ## The budget cap
 

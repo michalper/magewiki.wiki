@@ -1,5 +1,7 @@
 # Quality & Security Checks
 
+![Quality findings on a module page](images/quality-findings.jpg)
+
 Every check on this page runs from parsed facts and real tools — no LLM call,
 no cost, and the same result every time you scan the same code. Findings
 show up as colored badges on the [Modules](Modules) list, a full table on

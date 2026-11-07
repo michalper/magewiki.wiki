@@ -1,5 +1,7 @@
 # Stats
 
+![Stats dashboard](images/stats.jpg)
+
 The fleet-wide view — every number here is a sum or a percentage across
 every module you've scanned, not just one.
 
