@@ -10,6 +10,11 @@ This wiki explains what each screen does and how to read it. For
 installation, the tech stack, and real measured LLM costs, see the
 [README](https://github.com/michalper/magewiki#readme).
 
+Every screenshot in this wiki shows a real scan of
+[Ordo_Automation](https://github.com/michalper/ordo) — a large,
+actively-developed third-party Magento module — not a synthetic demo
+fixture.
+
 ## Pages
 
 - **[Getting Started](Getting-Started)** — scanning your first store, scan roots, what happens on a second scan.
