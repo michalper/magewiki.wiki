@@ -1,17 +1,28 @@
 # MageWiki-AI
 
-An AI-powered catalog and chat agent for Magento 2 codebases. See the
-[README](https://github.com/michalper/magewiki#readme) for the stack,
-architecture, roadmap, and real-world LLM cost numbers.
+A catalog and chat agent for your Magento 2 codebase. Point it at `app/code`,
+`vendor`, or any in-house module repo, and it builds a searchable knowledge
+base — descriptions, features, integrations, security risks, dependency
+graph — and lets you ask it questions in plain English, with every answer
+citing the exact module and file it came from.
+
+This wiki explains what each screen does and how to read it. For
+installation, the tech stack, and real measured LLM costs, see the
+[README](https://github.com/michalper/magewiki#readme).
 
 ## Pages
 
-- **[Example Output](Example-Output)** — the full, real, unedited result of
-  running MageWiki-AI against a complex third-party Magento module it had
-  never seen before: generated description, features, integrations, risks,
-  and config, each one citing the exact class or file it came from.
+- **[Getting Started](Getting-Started)** — scanning your first store, scan roots, what happens on a second scan.
+- **[Modules](Modules)** — the module list: badges, filters, states, and what each quality-finding count means.
+- **[The Module Page](The-Module-Page)** — a single module's AI-written README, risks, config, and structural facts.
+- **[Quality & Security Checks](Quality-and-Security-Checks)** — PHPStan, CVEs, hardcoded secrets, Magento upgrade blockers.
+- **[Stats](Stats)** — the fleet-wide dashboard and how to drill from a number into the modules behind it.
+- **[Dependency Graph](Dependency-Graph)** — visualizing what a module depends on, overrides, and plugs into.
+- **[Chat](Chat)** — asking questions, reading citations, and the PM/Dev modes.
+- **[Repos](Repos)** — the multi-store fleet view and cross-store version drift.
+- **[Costs, API Keys & Budget](Costs-API-Keys-and-Budget)** — what's free, what calls a paid LLM, and the monthly spend cap.
 
-For the full design (data model, RAG architecture, and the decision recorded
-behind every phase), see
+For the full architecture (data model, RAG design, and the decision recorded
+behind every phase of the build), see
 [`CLAUDE.md`](https://github.com/michalper/magewiki/blob/main/CLAUDE.md) in
 the main repo.

@@ -1,0 +1,56 @@
+# Quality & Security Checks
+
+Every check on this page runs from parsed facts and real tools — no LLM call,
+no cost, and the same result every time you scan the same code. Findings
+show up as colored badges on the [Modules](Modules) list, a full table on
+[The Module Page](The-Module-Page), and fleet-wide totals on
+[Stats](Stats).
+
+## Severity
+
+- **blocking** — hardcoded secrets, known CVEs, and Magento-upgrade
+  blockers. Treat these as must-fix.
+- **warning** — everything else from the PHP static-analysis toolchain,
+  composer packaging issues, deprecated-API usage, abandoned dependencies.
+- **info** — outdated dependencies with no known vulnerability; worth
+  tracking, not urgent.
+
+## What each check actually does
+
+- **Hardcoded secrets** — a pattern scan over every PHP and `.phtml` file
+  for an API key, password, or token written directly into source instead
+  of a secure config.
+- **Known vulnerabilities (CVEs)** — the module's own `composer.json`
+  dependencies checked against public security-advisory data. For Magento's
+  own core packages (which don't exist on public Packagist — only on the
+  private, auth-gated `repo.magento.com`), version data instead comes from
+  Magento's public GitHub release tags.
+- **Deprecated usages** — code calling something Magento has marked
+  `@deprecated` for removal in a future release. Works today; will break an
+  upgrade later.
+- **Abandoned / outdated dependencies** — a library the maintainer has
+  officially stopped supporting (abandoned) vs. one with a newer version
+  simply available (outdated). Abandoned means no future fixes will ever
+  come, even for a newly-discovered vulnerability.
+- **Composer issues** — problems with the module's own packaging metadata.
+- **PHPStan / PHPMD / phpcs / PHP-compat** — a dedicated PHP sidecar runs
+  the real PHP toolchain against the module's actual code. It picks the PHP
+  version (`8.3`/`8.4`/`8.5`) that matches the module's own
+  `composer.json` constraint, respects the module's own `phpcs.xml.dist`
+  ruleset if it has one instead of forcing a generic one, and excludes test
+  code from the noise by default.
+- **Magento upgrade blockers** — a module whose PHP version requirement or
+  `magento/*` package constraint can't be satisfied by the latest Magento
+  release. This is the one check that directly answers "can we upgrade?"
+
+## A note on count inflation
+
+A large, actively-maintained module will legitimately show hundreds of
+PHPStan findings the first time it's scanned without a real
+`vendor/magento/framework` install behind it — most Magento core classes
+simply don't resolve without one. MageWiki-AI's sidecar ships a stub of the
+common base classes and (when the scanned store has one) uses the store's
+own real autoloader, but a standalone module scanned outside any store will
+always show more noise than the same module scanned as part of a full
+checkout. If a count looks implausibly high for a module you know is clean,
+that's usually why.
