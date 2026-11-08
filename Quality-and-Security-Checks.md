@@ -55,6 +55,28 @@ show up as colored badges on the [Modules](Modules) list, a full table on
   `magento/*` package constraint can't be satisfied by the latest Magento
   release. This is the one check that directly answers "can we upgrade?"
 
+## Real test execution
+
+Unlike every check above, this one actually **runs** the module's own code
+rather than only reading it: when a module ships a standalone-runnable
+`vendor/bin/phpunit` and its own `phpunit.xml`/`phpunit.xml.dist`, the
+`php-analyzer` sidecar executes its real `Test/Unit/` suite and reports real
+pass/fail counts plus a real code-coverage percentage (shown on
+[The Module Page](The-Module-Page), filterable via the "PHPUnit test
+failures" tile on [Stats](Stats)). A module relying only on a containing
+store's own test harness (common for `vendor/magento/module-*` packages)
+doesn't get this check — not a bug, the same kind of scope limit
+integration/API-level tests already have.
+
+Because this is the one place MageWiki-AI executes third-party code, it's
+sandboxed in layers: the sidecar's whole container has no network route out
+at all, every shell/process-spawning PHP function is disabled for the test
+run specifically, and a wall-clock timeout kills a hung test outright. A test
+that itself depends on real network access (e.g. a DNS-based security check)
+will genuinely fail under this sandbox — a known, accepted tradeoff of
+running arbitrary third-party test code safely, not a false positive to
+chase down.
+
 ## Cross-module conflicts
 
 Every check above looks at one module at a time. These five look across

@@ -13,6 +13,13 @@ Composer name, version (Composer's own version wins over `module.xml`'s
 declarative schema), license, homepage, author, required PHP extensions,
 and the Magento modules it depends on — all parsed, none guessed.
 
+If the module ships a standalone-runnable `vendor/bin/phpunit`, a badge here
+also shows its real `Test/Unit/` results (pass/fail count and code
+coverage) — the one fact on this page that comes from actually *running*
+the module's own code rather than reading it; see
+[Quality & Security Checks](Quality-and-Security-Checks)'s "Real test
+execution" section for the sandboxing behind it.
+
 ## The README tab
 
 This is the part the AI writes, and it's built to never invent facts:
