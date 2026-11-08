@@ -4,17 +4,18 @@
 
 Ask about your scanned fleet in plain English — "Do we have a Klaviyo
 integration?", "Who listens to the `sales_order_place_after` event?", "How
-many payment modules do we have?" — and get an answer grounded in what's
-actually in the database, never a guess.
+many payment modules do we have?", "Which modules have a known CVE?" — and
+get an answer grounded in what's actually in the database, never a guess.
 
 ## How it answers
 
 The agent has tools, not just a prompt: a hybrid search over module
 descriptions and code (combining semantic similarity, keyword matching, and
 fuzzy class-name matching), direct SQL for enumeration questions ("how
-many..." goes through a real count, not top-k retrieval, since retrieval
-alone can't guarantee completeness), and a `read_file` tool that reads
-indexed source straight from the database for exact citations.
+many..." or "which modules have X quality finding" goes through a real
+count/filter, not top-k retrieval, since retrieval alone can't guarantee
+completeness), and a `read_file` tool that reads indexed source straight
+from the database for exact citations.
 
 If nothing in the database supports an answer, you get told that — not a
 plausible-sounding guess. The system prompt enforces that every claim is
