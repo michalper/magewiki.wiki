@@ -35,6 +35,12 @@ show up as colored badges on the [Modules](Modules) list, a full table on
   simply available (outdated). Abandoned means no future fixes will ever
   come, even for a newly-discovered vulnerability.
 - **Composer issues** — problems with the module's own packaging metadata.
+- **License risk** — the module's composer.json declares a strong-copyleft
+  license (GPL/AGPL/SSPL). A missing license is already caught by "Composer
+  issues" above; this is the complementary signal — a license that *is*
+  declared, but carries real redistribution obligations worth reviewing
+  before bundling it into a commercial store. LGPL is deliberately not
+  flagged — it's widely treated as lower-risk.
 - **PHPStan / PHPMD / phpcs / PHP-compat / PhpMetrics** — a dedicated PHP
   sidecar runs the real PHP toolchain against the module's actual code. It
   picks the PHP version (`8.3`/`8.4`/`8.5`) that matches the module's own

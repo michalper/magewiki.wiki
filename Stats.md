@@ -9,9 +9,9 @@ every module you've scanned, not just one.
 
 Modules scanned, hardcoded secrets, known vulnerabilities, deprecated
 usages, composer issues, abandoned dependencies, outdated dependencies,
-Magento upgrade blockers, total PHP static-analysis findings, and
-cross-module conflicts. Hover the ⓘ on any tile for a plain-language
-explanation of what it actually counts.
+Magento upgrade blockers, total PHP static-analysis findings,
+cross-module conflicts, and license risks. Hover the ⓘ on any tile for a
+plain-language explanation of what it actually counts.
 
 Most tiles are clickable — click one and you land on [Modules](Modules)
 already filtered to exactly the modules behind that number. "Magento
