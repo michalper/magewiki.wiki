@@ -35,15 +35,40 @@ show up as colored badges on the [Modules](Modules) list, a full table on
   simply available (outdated). Abandoned means no future fixes will ever
   come, even for a newly-discovered vulnerability.
 - **Composer issues** — problems with the module's own packaging metadata.
-- **PHPStan / PHPMD / phpcs / PHP-compat** — a dedicated PHP sidecar runs
-  the real PHP toolchain against the module's actual code. It picks the PHP
-  version (`8.3`/`8.4`/`8.5`) that matches the module's own
+- **PHPStan / PHPMD / phpcs / PHP-compat / PhpMetrics** — a dedicated PHP
+  sidecar runs the real PHP toolchain against the module's actual code. It
+  picks the PHP version (`8.3`/`8.4`/`8.5`) that matches the module's own
   `composer.json` constraint, respects the module's own `phpcs.xml.dist`
   ruleset if it has one instead of forcing a generic one, and excludes test
-  code from the noise by default.
+  code from the noise by default. PhpMetrics adds the one check in this
+  group that isn't a simple lint rule: continuous complexity/maintainability/
+  coupling metrics, surfaced as findings only where PhpMetrics' own built-in
+  risk rules fire (e.g. "too complex method," "probably bugged," "god
+  object") — not as arbitrary thresholds on the raw numbers.
 - **Magento upgrade blockers** — a module whose PHP version requirement or
   `magento/*` package constraint can't be satisfied by the latest Magento
   release. This is the one check that directly answers "can we upgrade?"
+
+## Cross-module conflicts
+
+Every check above looks at one module at a time. These three look across
+the whole scanned fleet for two modules that silently fight over the same
+thing — each conflict shows up as a finding on *both* modules involved,
+since either one could be the one someone looks at first:
+
+- **Plugin conflicts** — two modules each hooking the same class/method
+  with an `around` plugin (execution order between two `around`s on the
+  same hook isn't guaranteed by Magento), or colliding on the exact same
+  `sortOrder`.
+- **Composer version conflicts** — two modules requiring incompatible
+  version ranges of the same package. `composer install` can only resolve
+  one version for the entire store, so this is a real installer failure
+  waiting to happen, not just a style concern.
+- **webapi.xml route conflicts** — two modules declaring the exact same
+  REST route (same URL and HTTP method). Magento merges every module's
+  routes into one table at compile time; an exact duplicate means one
+  module's service silently wins over the other depending on compile
+  order.
 
 ## A note on count inflation
 

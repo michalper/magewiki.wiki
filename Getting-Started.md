@@ -2,6 +2,12 @@
 
 ![Scan box](images/scan-box.png)
 
+A first-visit onboarding wizard covers this same walkthrough in-app the
+moment you first open the Web UI, with your actual configured scan roots
+shown live rather than as a generic example. Dismiss it once you've read
+it — it won't show again — and reopen it anytime from the **?** button in
+the header.
+
 ## Scan roots
 
 MageWiki-AI never gets access to an arbitrary path on your server — a

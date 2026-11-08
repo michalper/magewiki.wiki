@@ -9,12 +9,16 @@ every module you've scanned, not just one.
 
 Modules scanned, hardcoded secrets, known vulnerabilities, deprecated
 usages, composer issues, abandoned dependencies, outdated dependencies,
-Magento upgrade blockers, and total PHP static-analysis findings. Hover the
-ⓘ on any tile for a plain-language explanation of what it actually counts.
+Magento upgrade blockers, total PHP static-analysis findings, and
+cross-module conflicts. Hover the ⓘ on any tile for a plain-language
+explanation of what it actually counts.
 
 Most tiles are clickable — click one and you land on [Modules](Modules)
 already filtered to exactly the modules behind that number. "Magento
-upgrade blockers" and "PHP static-analysis findings" each sum several
+upgrade blockers," "PHP static-analysis findings" (which folds in
+PhpMetrics alongside PHPStan/PHPMD/phpcs/PHP-compat), and "Cross-module
+conflicts" (plugin/Composer-version/webapi-route conflicts — see
+[Quality & Security Checks](Quality-and-Security-Checks)) each sum several
 underlying check types at once, and clicking still gives you the correct
 combined filter.
 
