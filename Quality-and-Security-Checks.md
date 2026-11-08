@@ -51,7 +51,7 @@ show up as colored badges on the [Modules](Modules) list, a full table on
 
 ## Cross-module conflicts
 
-Every check above looks at one module at a time. These three look across
+Every check above looks at one module at a time. These four look across
 the whole scanned fleet for two modules that silently fight over the same
 thing — each conflict shows up as a finding on *both* modules involved,
 since either one could be the one someone looks at first:
@@ -69,6 +69,12 @@ since either one could be the one someone looks at first:
   routes into one table at compile time; an exact duplicate means one
   module's service silently wins over the other depending on compile
   order.
+- **db_schema.xml column conflicts** — two modules declaring the same
+  database column (same table, same column name) with a different type or
+  a different nullable setting. Magento's declarative schema merges every
+  module's db_schema.xml by table/column name in module-sequence order, so
+  one module's definition silently wins and the other module's own
+  assumption about that column can be wrong at runtime.
 
 ## A note on count inflation
 
