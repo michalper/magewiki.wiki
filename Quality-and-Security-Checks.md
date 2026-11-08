@@ -51,7 +51,7 @@ show up as colored badges on the [Modules](Modules) list, a full table on
 
 ## Cross-module conflicts
 
-Every check above looks at one module at a time. These four look across
+Every check above looks at one module at a time. These five look across
 the whole scanned fleet for two modules that silently fight over the same
 thing — each conflict shows up as a finding on *both* modules involved,
 since either one could be the one someone looks at first:
@@ -75,6 +75,11 @@ since either one could be the one someone looks at first:
   module's db_schema.xml by table/column name in module-sequence order, so
   one module's definition silently wins and the other module's own
   assumption about that column can be wrong at runtime.
+- **Circular module dependencies** — module A sequenced after B, after C,
+  after A in `module.xml`. Unlike the other four, this one is a guaranteed
+  break rather than an ambiguous-but-working merge: Magento's own
+  `setup:upgrade` explicitly detects a circular sequence and fails outright,
+  so the store can't be installed or upgraded until it's broken.
 
 ## A note on count inflation
 

@@ -17,7 +17,8 @@ Most tiles are clickable — click one and you land on [Modules](Modules)
 already filtered to exactly the modules behind that number. "Magento
 upgrade blockers," "PHP static-analysis findings" (which folds in
 PhpMetrics alongside PHPStan/PHPMD/phpcs/PHP-compat), and "Cross-module
-conflicts" (plugin/Composer-version/webapi-route/db_schema conflicts — see
+conflicts" (plugin/Composer-version/webapi-route/db_schema/circular-dependency
+conflicts — see
 [Quality & Security Checks](Quality-and-Security-Checks)) each sum several
 underlying check types at once, and clicking still gives you the correct
 combined filter.
