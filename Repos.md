@@ -13,6 +13,13 @@ enabled, how many have a README, how many have tests, when it was last
 scanned, and the same quality-finding badges you'd see on a single module,
 summed across the whole repo.
 
+**Download SBOM** exports a standard CycloneDX 1.5 JSON document for that
+repo — one component per module, with its composer name, resolved version,
+license, and a `pkg:composer/...` purl — built entirely from data already
+in the database, no new scan. Feed it into Dependency-Track or any other
+SBOM-consuming tool for a standard software-bill-of-materials view of
+what's actually installed.
+
 ## Shared across stores
 
 A module installed under more than one repo — a shared in-house module, or
