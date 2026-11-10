@@ -45,6 +45,13 @@ leaving the list, or click the module's name to open its full
   were never registered in `config.php` (Magento's own internal
   `*TestModule*` scaffolding is the most common real-world case).
 
+## Paging through a large fleet
+
+The list is paginated (25/50/100/200 rows at a time, selectable at the
+bottom) rather than rendering every matched module at once — useful once
+you're scanning a real fleet with hundreds of modules. Export CSV below
+still covers the full filtered set, not just the page you're looking at.
+
 ## Jumping in from a number
 
 Every KPI tile on the [Stats](Stats) page is a link — click "Outdated
