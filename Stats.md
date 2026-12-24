@@ -17,10 +17,10 @@ counts.
 Most tiles are clickable — click one and you land on [Modules](Modules)
 already filtered to exactly the modules behind that number. "Magento
 upgrade blockers," "PHP static-analysis findings" (which folds in
-PhpMetrics alongside PHPStan/PHPMD/phpcs/PHP-compat), and "Cross-module
-conflicts" (plugin/Composer-version/webapi-route/db_schema/circular-dependency
-conflicts — see
-[Quality & Security Checks](Quality-and-Security-Checks)) each sum several
+PhpMetrics alongside PHPStan/PHPMD/phpcs/PHP-compat), "Composer issues"
+(which includes undeclared dependencies), and "Cross-module conflicts" (all the
+conflicts listed in [Quality & Security Checks](Quality-and-Security-Checks),
+plus missing ACL) each sum several
 underlying check types at once, and clicking still gives you the correct
 combined filter.
 
@@ -32,6 +32,13 @@ human-written docs/tests), the third tracks how much of your fleet
 MageWiki-AI has actually finished analyzing. A low number on the third ring
 usually means the monthly LLM budget paused mid-scan — see
 [Costs, API Keys & Budget](Costs-API-Keys-and-Budget).
+
+## Trends
+
+Two charts show how the number of findings changed from scan to scan, in total
+and by category. Removing a module shows up as a drop. The AI
+spending of this month is shown too: by kind of work, and as a share of the
+monthly budget.
 
 ## Top modules by quality findings
 

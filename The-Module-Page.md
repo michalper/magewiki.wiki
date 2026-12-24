@@ -20,6 +20,9 @@ the module's own code rather than reading it; see
 [Quality & Security Checks](Quality-and-Security-Checks)'s "Real test
 execution" section for the sandboxing behind it.
 
+If the AI analysis failed, the reason (a wrong API key, an empty account, no
+answer in time) is shown here too.
+
 ## The README tab
 
 This is the part the AI writes, and it's built to never invent facts:
@@ -45,9 +48,16 @@ This is the part the AI writes, and it's built to never invent facts:
   shown as structured rows (intercepted type → plugin class, event name →
   observer class), not AI prose describing them.
 
-A content hash, the model used, and the prompt version are stored alongside
-every generated README, so you always know whether it's stale relative to
-the code.
+The line below the description says which model wrote it, with which prompt
+version, for which content hash, and when, so you always know whether it's
+stale relative to the code.
+
+## Layout and Extension attributes
+
+Two more cards built from the module's own files, shown when there is
+something to show: the pages whose layout the module changes and the blocks it
+moves or removes, and the fields it adds to Magento's data interfaces through
+`extension_attributes.xml`.
 
 ## Quality findings
 
@@ -56,6 +66,16 @@ check, a CVE scan, and a hardcoded-secret scanner — see
 [Quality & Security Checks](Quality-and-Security-Checks) for what each one
 means. This part costs zero LLM tokens; it's the same every time you scan
 the same code.
+
+With `REMEDIATION_ENABLED=true` in `.env`, an **Explain** button next to a
+finding asks the AI what it means and how to fix it. That is a paid call, so it
+is off by default.
+
+## Similar modules and History
+
+**Similar modules** lists other modules that do nearly the same thing, and any
+two can be compared side by side. **History** shows what changed between scans:
+new or fixed findings, a changed state, a module switched on or off.
 
 ## Dependency graph
 

@@ -20,6 +20,19 @@ in the database, no new scan. Feed it into Dependency-Track or any other
 SBOM-consuming tool for a standard software-bill-of-materials view of
 what's actually installed.
 
+**Download health report** saves a short Markdown summary of the store (counts,
+percentages, findings by category, the five riskiest modules), ready to paste
+into Slack or an email.
+
+**Check upgrade impact** answers "what if we upgrade to Magento X?": pick a
+version and see which modules would break and why. It uses the last scan, so
+nothing is scanned again.
+
+**Remove** makes MageWiki-AI forget a store: its modules, findings, and
+history. The store's own files aren't touched. Use it for a store that is gone,
+or for old copies left by deployments through a link such as
+`current -> releases/12`, where each release shows up as a new store.
+
 ## Shared across stores
 
 A module installed under more than one repo — a shared in-house module, or
@@ -32,3 +45,9 @@ to all our stores?" without you cross-referencing module lists by hand.
 Version comparison is based on the file content hash, not a version string
 alone — two installs that are byte-for-byte identical are recognized as the
 same version even if neither module declares one explicitly.
+
+## Possible duplicate modules
+
+Pairs of different modules whose AI-written descriptions are very close, so they
+probably do the same job twice. **Compare** opens the two side by side. The list
+appears once modules have been analyzed by the AI.

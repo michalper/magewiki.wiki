@@ -15,13 +15,15 @@ scanned, across every store you've pointed it at, in one table.
 - **State** — where the module is in the scan pipeline:
   `pending → scanning → analyzing → embedding → up_to_date`, or `failed` /
   `paused_budget` if something went wrong or the monthly LLM budget ran out
-  mid-scan.
+  mid-scan. A failed module says why on its own page, and is tried again at
+  night, up to three times in a row.
 - **README** / **Tests** — whether the module ships its own human-written
-  `README.md` / a `Test/` directory, parsed from disk — not related to the
+  readme file / a `Test/` directory, parsed from disk — not related to the
   AI-generated documentation (see [The Module Page](The-Module-Page)).
 - **Quality** — a row of colored badges, one per check that found something
   (secrets, CVEs, PHPStan errors, outdated dependencies, ...). "clean" means
-  every check ran and found nothing. See
+  every check ran and found nothing; "PHP checks waiting" means some PHP tools
+  have no result for this module yet, and the next scan runs them. See
   [Quality & Security Checks](Quality-and-Security-Checks) for what each
   badge means.
 - **Tags** — assigned from a fixed vocabulary (`payments`, `checkout`,

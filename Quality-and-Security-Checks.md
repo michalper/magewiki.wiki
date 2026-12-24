@@ -19,22 +19,26 @@ show up as colored badges on the [Modules](Modules) list, a full table on
 
 ## What each check actually does
 
-- **Hardcoded secrets** — a pattern scan over every PHP and `.phtml` file
-  for an API key, password, or token written directly into source instead
-  of a secure config.
+- **Hardcoded secrets** — a pattern scan over every PHP and `.phtml` file and
+  the defaults in `config.xml` for an API key, password, or token written
+  directly into source instead of a secure config. Example addresses, setting
+  names, and made-up passwords in tests are not reported.
 - **Known vulnerabilities (CVEs)** — the module's own `composer.json`
   dependencies checked against public security-advisory data. For Magento's
   own core packages (which don't exist on public Packagist — only on the
   private, auth-gated `repo.magento.com`), version data instead comes from
   Magento's public GitHub release tags.
-- **Deprecated usages** — code calling something Magento has marked
-  `@deprecated` for removal in a future release. Works today; will break an
-  upgrade later.
+- **Deprecated usages** — classes and methods the module's own code marks as
+  `@deprecated`. They work today, but are meant to be removed one day, so new
+  code shouldn't rely on them.
 - **Abandoned / outdated dependencies** — a library the maintainer has
   officially stopped supporting (abandoned) vs. one with a newer version
   simply available (outdated). Abandoned means no future fixes will ever
   come, even for a newly-discovered vulnerability.
-- **Composer issues** — problems with the module's own packaging metadata.
+- **Composer issues** — problems with the module's own packaging metadata, and
+  **undeclared dependencies**: the module uses another module's class without
+  saying so in `module.xml` or `composer.json`, so it breaks where that other
+  module isn't installed.
 - **License risk** — the module's composer.json declares a strong-copyleft
   license (GPL/AGPL/SSPL). A missing license is already caught by "Composer
   issues" above; this is the complementary signal — a license that *is*
@@ -51,6 +55,8 @@ show up as colored badges on the [Modules](Modules) list, a full table on
   coupling metrics, surfaced as findings only where PhpMetrics' own built-in
   risk rules fire (e.g. "too complex method," "probably bugged," "god
   object") — not as arbitrary thresholds on the raw numbers.
+- **Missing ACL** — an admin controller without its own `ADMIN_RESOURCE`: every
+  logged-in admin can use it, not only those with a permission for it.
 - **Magento upgrade blockers** — a module whose PHP version requirement or
   `magento/*` package constraint can't be satisfied by the latest Magento
   release. This is the one check that directly answers "can we upgrade?"
@@ -79,19 +85,22 @@ chase down.
 
 ## Cross-module conflicts
 
-Every check above looks at one module at a time. These five look across
-the whole scanned fleet for two modules that silently fight over the same
-thing — each conflict shows up as a finding on *both* modules involved,
-since either one could be the one someone looks at first:
+Every check above looks at one module at a time. These look across all modules
+of one store for two that silently fight over the same thing. Each conflict
+shows up as a finding on *both* modules involved, since either one could be the
+one someone looks at first. Modules switched off in `config.php` are left out,
+because they can't clash with anything:
 
 - **Plugin conflicts** — two modules each hooking the same class/method
   with an `around` plugin (execution order between two `around`s on the
   same hook isn't guaranteed by Magento), or colliding on the exact same
-  `sortOrder`.
+  `sortOrder`. A plugin that another module switches off is left out, and so is
+  a `before` next to an `after`: Magento always runs them in that order.
 - **Composer version conflicts** — two modules requiring incompatible
   version ranges of the same package. `composer install` can only resolve
   one version for the entire store, so this is a real installer failure
-  waiting to happen, not just a style concern.
+  waiting to happen, not just a style concern. Packages needed only for
+  development (`require-dev`) don't count.
 - **webapi.xml route conflicts** — two modules declaring the exact same
   REST route (same URL and HTTP method). Magento merges every module's
   routes into one table at compile time; an exact duplicate means one
@@ -104,10 +113,22 @@ since either one could be the one someone looks at first:
   one module's definition silently wins and the other module's own
   assumption about that column can be wrong at runtime.
 - **Circular module dependencies** — module A sequenced after B, after C,
-  after A in `module.xml`. Unlike the other four, this one is a guaranteed
+  after A in `module.xml`. Unlike most of the others, this one is a guaranteed
   break rather than an ambiguous-but-working merge: Magento's own
   `setup:upgrade` explicitly detects a circular sequence and fails outright,
   so the store can't be installed or upgraded until it's broken.
+- **The same name used twice** — two modules giving a different meaning to the
+  same `di.xml` preference or virtualType, cron job, GraphQL field, admin
+  permission, indexer, materialized view, URL route or frontName, widget,
+  admin menu item, cache type, or email template. One of them wins silently;
+  only a repeated menu item is an error in Magento itself.
+- **Layout conflicts** — one module removes a block that another one still
+  changes, or two modules move the same block to different places.
+- **Extension attribute conflicts** — two modules add the same field to the same
+  data interface with different types.
+
+The [README](https://github.com/michalper/magewiki#cross-module-conflict-detection)
+describes each of them.
 
 ## A note on count inflation
 

@@ -14,7 +14,9 @@ descriptions and code (combining semantic similarity, keyword matching, and
 fuzzy class-name matching), direct SQL for enumeration questions ("how
 many..." or "which modules have X quality finding" goes through a real
 count/filter, not top-k retrieval, since retrieval alone can't guarantee
-completeness), and a `read_file` tool that reads indexed source straight
+completeness), tools for questions such as "what breaks if I remove this
+module?", "which modules could we merge or drop?" or "do our stores run
+different versions of the same module?", and a `read_file` tool that reads indexed source straight
 from the database for exact citations.
 
 If nothing in the database supports an answer, you get told that — not a
@@ -27,6 +29,9 @@ Every reply lists the specific module and file(s) its tools actually
 touched while answering — including files it only looked at along the way,
 not only the ones quoted in the final prose. Treat the source list as "what
 evidence was available," not "what the answer is strictly built from."
+
+Below an answer you also see how many tokens it used and what it cost. If the AI
+provider refuses, for example because of a wrong API key, the chat says so.
 
 ## PM vs Dev
 
